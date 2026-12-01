@@ -111,18 +111,17 @@ footer.site img { width: 5rem; background: #fff; border-radius: 50%; padding: .3
 .texte h1 { color: var(--marine); font-size: 2.2rem; line-height: 1.2; margin: 0 0 1.5rem; }
 .texte h2 { color: var(--marine); font-size: 1.4rem; margin: 2rem 0 .5rem; }
 
-/* Effet de survol : les éléments grossissent doucement (uniquement avec une souris) */
+/* Effet de survol : uniquement sur les boutons cliquables, fluide et doux (souris uniquement) */
 @media (hover: hover) {
-  .carte, .repere, .prixcarte, .avantage, .btn, nav a, .hero .logo img, .marque img {
-    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  .btn, nav a {
+    transition: transform .35s cubic-bezier(.22,.9,.3,1), background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+    will-change: transform;
   }
-  .carte:hover, .repere:hover, .prixcarte:hover, .avantage:hover {
-    transform: scale(1.04);
-    position: relative; z-index: 2;
-    box-shadow: 0 4px 0 rgba(11,59,92,.05), 0 14px 32px rgba(11,59,92,.14);
+  .btn:hover, nav a:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 20px rgba(11,59,92,.18);
   }
-  .btn:hover, nav a:hover { transform: scale(1.08); }
-  .hero .logo img:hover, .marque img:hover { transform: scale(1.1); }
+  .btn:active, nav a:active { transform: scale(1.02); transition-duration: .12s; }
 }
 
 @media (max-width: 52rem) {
